@@ -145,7 +145,7 @@ app.put('/api/compras/:codigo/reembolsar', (req, res) => {
     const codigo = req.params.codigo;
     const compra = compras.find(c => c.codigo == codigo);
 
-    if (!compra) {
+    if (compra) {
         return res.status(404).json({ error: 'No existe la compra' });
     }
 
